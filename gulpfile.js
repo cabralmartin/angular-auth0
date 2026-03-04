@@ -7,14 +7,15 @@ var gulp = require('gulp'),
       'angular-auth0.js'
     ];
 
-gulp.task('build', function() {
-  gulp.src(sourceFiles)
+function build() {
+  return gulp.src(sourceFiles)
     .pipe(concat('angular-auth0.js'))
     .pipe(ngAnnotate())
     .pipe(gulp.dest('./dist/'))
     .pipe(uglify())
     .pipe(rename('angular-auth0.min.js'))
-    .pipe(gulp.dest('./dist'))
-});
+    .pipe(gulp.dest('./dist'));
+}
 
-gulp.task('default', ['build']);
+exports.build = build;
+exports.default = build;
